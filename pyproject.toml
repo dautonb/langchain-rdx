@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-rdx"
+version = "0.1.0"
+description = "LangChain tools for RDX Data Network: pay-per-call crypto market, Web3 security and web utility data for AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "RDX Data Network" }]
+keywords = ["langchain", "tools", "agents", "x402", "crypto", "funding-rate", "arbitrage", "web3-security", "rdxdata"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "langchain-core>=0.3.0,<2.0.0",
+    "rdx-data-mcp>=2.5.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "langchain-tests>=0.3",
+]
+
+[project.urls]
+Homepage = "https://rdxdata.xyz"
+Documentation = "https://github.com/dautonb/langchain-rdx#readme"
+Source = "https://github.com/dautonb/langchain-rdx"
+"MCP server" = "https://github.com/dautonb/rdx-data-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_rdx"]
+
+[tool.hatch.build.targets.sdist]
+include = ["langchain_rdx", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
